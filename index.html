@@ -789,6 +789,71 @@
     .blurb, .price-note, .pc-col li, .spec-label { color: #333 !important; }
     .match-num, .match-pct-sign, .cta-btn { color: #111 !important; }
   }
+
+  /* ===== Redaktions-Tipps, Produkt-Details ===== */
+
+  .tk-tips { max-width: 1000px; margin: 10px auto 30px; scroll-margin-top: 80px; }
+  .tk-tips-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px; }
+  .tk-tips h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px; margin: 0; color: #EDE9E3; }
+  .tk-tips-sub { color: #878074; font-size: 12px; margin: 4px 4px 12px; }
+  .tk-tip-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .tk-tip { flex: 0 0 224px; scroll-snap-align: start; text-align: left; font: inherit; color: inherit; cursor: pointer; background: #131311;
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .tk-tip::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 0% 0%, rgba(255,153,0,0.14), transparent 60%); opacity: .7; pointer-events: none; }
+  .tk-tip:hover, .tk-tip:focus-visible { transform: translateY(-3px); border-color: rgba(255,153,0,0.55); box-shadow: 0 10px 26px rgba(255,153,0,0.12); outline: none; }
+  .tk-chip { align-self: flex-start; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .7px; text-transform: uppercase; color: #FF9900; border: 1px solid rgba(255,153,0,0.4); border-radius: 999px; padding: 3px 9px; position: relative; }
+  .tk-tip-name { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.25; color: #EDE9E3; position: relative; }
+  .tk-tip-price { color: #FF9900; font-weight: 700; font-size: 14px; position: relative; }
+  .tk-tip-plus { color: #C9C4BA; font-size: 12.5px; line-height: 1.45; position: relative; }
+  .tk-tip-plus::before { content: "+ "; color: #6DBF7B; font-weight: 700; }
+  .tk-tip-more { color: #878074; font-size: 12px; margin-top: auto; position: relative; }
+
+  button.sr-item { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .tk-detail-link { background: none; border: 1px solid rgba(255,153,0,0.4); color: #FF9900; border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; margin: 2px 0 8px; }
+  .tk-detail-link:hover { background: rgba(255,153,0,0.1); }
+
+  .tk-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; background: rgba(5,5,6,0.72); backdrop-filter: blur(4px); animation: tkFade .2s ease; }
+  .tk-sheet { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #131311; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px 18px 0 0; padding: 22px 20px calc(26px + env(safe-area-inset-bottom)); position: relative; animation: tkUp .32s cubic-bezier(.2,.8,.2,1); }
+  @media (min-width: 700px) { .tk-modal { align-items: center; } .tk-sheet { border-radius: 16px; } }
+  .tk-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #EDE9E3; font-size: 20px; line-height: 1; cursor: pointer; }
+  .tk-cat { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase; color: #FF9900; }
+  .tk-sheet h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin: 6px 40px 6px 0; color: #EDE9E3; }
+  .tk-blurb { color: #C9C4BA; margin: 0 0 6px; font-size: 14.5px; }
+  .tk-radar-wrap { display: flex; justify-content: center; margin: 6px 0 2px; }
+  .tk-radar { width: 100%; max-width: 330px; height: auto; overflow: visible; }
+  .rd-grid { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 1; }
+  .rd-axis { stroke: rgba(255,255,255,0.1); stroke-width: 1; }
+  .rd-shape { fill: rgba(255,153,0,0.26); stroke: #FF9900; stroke-width: 2; transform-origin: 150px 115px; animation: rdIn .7s cubic-bezier(.2,.8,.2,1); }
+  .rd-dot { fill: #FFC300; }
+  .rd-label { fill: #C9C4BA; font-size: 11px; font-family: 'Inter', system-ui, sans-serif; dominant-baseline: middle; }
+  .tk-bars { display: grid; gap: 7px; margin: 4px 0 12px; }
+  .tk-bar { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 10px; font-size: 12.5px; color: #C9C4BA; }
+  .tk-bar b { color: #EDE9E3; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .tk-bar-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .tk-bar-track i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: linear-gradient(90deg, #FF9900, #FFC300); animation: tkGrow .8s cubic-bezier(.2,.8,.2,1); transform-origin: left; }
+  .tk-price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .tk-cta { display: inline-block; text-decoration: none; text-align: center; }
+  .tk-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .tk-ghost { background: none; border: 1px solid rgba(255,255,255,0.18); color: #EDE9E3; border-radius: 6px; padding: 9px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tk-ghost.on { border-color: #FF9900; color: #FF9900; }
+  .tk-disc { color: #878074; font-size: 11.5px; margin: 12px 0 0; }
+  @keyframes tkFade { from { opacity: 0; } }
+  @keyframes tkUp { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes rdIn { from { transform: scale(.15); opacity: 0; } }
+  @keyframes tkGrow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .tk-sheet, .tk-modal, .rd-shape, .tk-bar-track i { animation: none !important; } }
+
+
+  .rd-s0 { fill: rgba(255,153,0,0.22); stroke: #FF9900; stroke-width: 2; }
+  .rd-s1 { fill: rgba(77,208,225,0.18); stroke: #4DD0E1; stroke-width: 2; }
+  .rd-s2 { fill: rgba(186,143,255,0.18); stroke: #BA8FFF; stroke-width: 2; }
+  .tk-legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 2px 0 14px; font-size: 12.5px; color: #C9C4BA; }
+  .tk-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+  .tk-sim { margin-top: 18px; display: grid; gap: 8px; }
+  .tk-sim-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 12px; color: #EDE9E3; font: inherit; font-size: 13.5px; cursor: pointer; transition: border-color .2s ease; }
+  .tk-sim-item:hover { border-color: rgba(255,153,0,0.55); }
+  .tk-sim-item em { font-style: normal; color: #FF9900; white-space: nowrap; font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -873,9 +938,6 @@
       <p style="font-size:14px; line-height:1.6;">TechKompass ist ein interaktiver Kaufberater und benötigt aktiviertes JavaScript, um zu funktionieren. Bitte aktiviere JavaScript in deinem Browser und lade die Seite neu.</p>
     </div>
   </noscript>
-  <div class="bf-banner" role="note" style="margin:0 auto 18px; max-width:720px; padding:12px 16px; border:1px solid #FF9900; border-radius:12px; background:rgba(255,153,0,0.08); color:#EDE9E3; font-size:14px; line-height:1.5; text-align:center;">
-    <strong style="color:#FF9900;">Black-Friday-Woche:</strong> Bei Amazon ändern sich die Preise gerade fast täglich. Die Preise hier sind Richtwerte – den aktuellen Preis und alle Angebote siehst du immer direkt bei Amazon.
-  </div>
   <div id="app" aria-live="polite"></div>
   <div id="stickyCta" class="sticky-cta" aria-hidden="true">
     <div class="sticky-cta-info">
@@ -892,7 +954,7 @@
   <p>Alle Preise sind Richtwerte inkl. MwSt. und können sich ändern. Maßgeblich ist der aktuelle Preis auf Amazon.de zum Zeitpunkt des Kaufs.</p>
   <p id="footerStats" style="opacity:0.6; font-size:11px;"></p>
   <p style="opacity:0.35; font-size:10px;">Version 18. 11. 2026</p>
-  <p>Übersichten: <a href="handys-unter-300-euro.html">Handys unter 300 €</a> · <a href="kopfhoerer-unter-100-euro.html">Kopfhörer unter 100 €</a> · <a href="fitnesstracker-vergleich.html">Fitnesstracker</a> · <a href="powerbanks-vergleich.html">Powerbanks</a></p>
+  <p>Übersichten: <a href="ratgeber.html">Alle Ratgeber</a> · <a href="technik-geschenke-ideen.html">Geschenkideen</a> · <a href="handys-unter-300-euro.html">Handys unter 300 €</a> · <a href="kopfhoerer-unter-100-euro.html">Kopfhörer unter 100 €</a> · <a href="tablets-vergleich.html">Tablets</a> · <a href="notebooks-vergleich.html">Notebooks</a> · <a href="smartwatches-vergleich.html">Smartwatches</a> · <a href="powerbanks-vergleich.html">Powerbanks</a></p>
   <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="kontakt.html">Kontakt</a></p>
 </footer>
 
@@ -1080,7 +1142,7 @@ const PHONES = [
     cons:["Werbung in System-Apps, anfangs nur Android 15", "8-MP-Weitwinkel rauscht nachts, nur USB 2.0, kein microSD", "Lädt langsam (kabellos gar nicht), Leistung bei anspruchsvollen Spielen begrenzt"],
     blurb:"200-MP-Kamera und starkes OLED-Display, aber Nachschärfung teils zu stark." },
   { id:"p33", name:"Poco X7 Pro", price:300, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
-    scores:{kamera:6.5, akku:7.5, leistung:7.5, display:7},
+    scores:{kamera:6.5, akku:8.5, leistung:9, display:8.5},
     pros:["Exzellente Leistung auf Flaggschiff-Niveau dank Dimensity 8400-Ultra, 120-Hz-AMOLED", "Großer 6.000-mAh-Akku mit 90-Watt-Laden und sehr guter Laufzeit", "IP68, Android-Updates bis 2029 und Preis unter 300 € bei Amazon"],
     cons:["Kein kabelloses Laden und kein eSIM-Support", "Kein Netzteil im Lieferumfang, Kunstleder-Rückseite", "Unspektakuläre Dual-Kamera, Videofunktionen nur mittelmäßig"],
     blurb:"Performance-Überflieger unter 300 € mit Top-Display, aber ohne Premium-Extras." },
@@ -1150,7 +1212,7 @@ const PHONES = [
     cons:["IPS-Display schwächer, Schwächen bei der Helligkeit", "Nicht besonders langer OS-Support", "Wechselhafte Performance"],
     blurb:"Solides Einsteiger-5G-Handy mit gutem Preis-Leistungs-Verhältnis." },
   { id:"p47", name:"Samsung Galaxy A26 5G", price:200, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
-    scores:{kamera:6, akku:7.5, leistung:6, display:7},
+    scores:{kamera:6, akku:6.5, leistung:6, display:7.5},
     pros:["Sechs Jahre Updates (bis 2031), IP67 und Gorilla Glass Victus", "Großes 6,7-Zoll-Super-AMOLED mit 120 Hz, microSD-Slot (bis 2 TB)", "Gute Verarbeitung, bei Amazon ab ca. 190–230 € (UVP 299 €)"],
     cons:["Nur mäßige Akkulaufzeit trotz 5.000 mAh", "Kunststoffgehäuse zeigt Fingerabdrücke, Zoom-Fotos kaum brauchbar", "Kein Netzteil im Lieferumfang, keine Kopfhörerbuchse, Exynos 1380 mit kleinen Leistungseinbußen"],
     blurb:"Solides Einsteiger-Samsung mit langem Update-Support, Nachfolger Galaxy A27 bereits erschienen." },
@@ -1502,14 +1564,19 @@ const PHONES = [
     blurb:"Top-Ausstattung der ROG-Phone-Reihe." },
   { id:"p147", name:"Xiaomi Poco C85", price:125, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
     scores:{kamera:5, akku:8, leistung:5, display:6},
-    pros:["Akku: sehr gut (8/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Leistung (5/10 in unserer Wertung)"],
-    blurb:"Extrem günstiges Einsteiger-Handy." },
+    pros:["Baugleich mit dem Redmi 15C, aber mindestens 6 GB RAM und damit spürbar bessere Alltagsleistung", "Gute Verarbeitung (IP64), Dreifach-Slot für zwei SIM-Karten plus microSD, 3,5-mm-Klinke", "Gute Funkeigenschaften, im Smartzone-Test 77 %"],
+    cons:["Nur HD+-Auflösung und breite Displayränder", "Groß und schwer, kein eSIM", "Einfache Ausstattung: Mono-Lautsprecher, Ladegerät nicht dabei"],
+    blurb:"Preiswerte Variante des Redmi 15C mit mehr RAM – solide Leistung fürs kleine Geld." },
   { id:"p149", name:"Vivo V60 Lite", price:300, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
     scores:{kamera:7, akku:7.5, leistung:6, display:7},
     pros:["Stärkster Bereich: Akku (7.5/10)"],
     cons:["Schwächster Bereich: Leistung (6/10 in unserer Wertung)"],
     blurb:"Günstigere Variante des V60 mit ähnlichem Design." },
+  { id:"p307", name:"Honor Magic8 Lite", price:295, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
+    scores:{kamera:6, akku:9.5, leistung:6.5, display:8.5},
+    pros:["Grandiose Akkulaufzeit dank 7.500 mAh, im Test teils „Akku-Rekord“, 66-Watt-Laden", "Sehr helles 6,79-Zoll-OLED (bis 6.000 Nits), robust nach IP68/IP69K und überstand Sturztests schadfrei", "Leicht (189 g), Dual-SIM plus eSIM, bei Amazon rund 290–300 €, Preis/Leistung im Test „überragend“"],
+    cons:["Kantiges, dünnwandiges Kunststoffgehäuse, knarzt bei Verwindung", "Kameraqualität nur ausbaufähig, schwache Zusatzkameras", "Kein kabelloses Laden, nur „Sometimes-on-Display“, kein Ladegerät im Lieferumfang"],
+    blurb:"Robustes Mittelklasse-Handy mit Akku-Rekord und hellem OLED, bei der Kamera aber nur Durchschnitt." },
   { id:"p150", name:"Motorola Moto G07", price:210, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
     scores:{kamera:5.5, akku:8, leistung:5, display:6},
     pros:["Akku: sehr gut (8/10 in unserer Wertung)"],
@@ -1551,10 +1618,10 @@ const PHONES = [
     cons:["Für anspruchsvolle Anwendungen/Gaming eher limitiert"],
     blurb:"Starke Akkulaufzeit in der günstigen M-Serie." },
   { id:"p162", name:"Xiaomi Redmi 15C", price:125, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
-    scores:{kamera:5, akku:7.5, leistung:4.5, display:5.5},
-    pros:["Stärkster Bereich: Akku (7.5/10)"],
-    cons:["Schwächster Bereich: Leistung (4.5/10 in unserer Wertung)"],
-    blurb:"Ultra-günstiges Einsteiger-Handy." },
+    scores:{kamera:5, akku:8.5, leistung:4.5, display:5.5},
+    pros:["Sehr ausdauernd: 6.000-mAh-Akku, im Test rund 21 Stunden im WLAN-Betrieb (4G-Version)", "Großes PWM-freies 120-Hz-Display, 3,5-mm-Kopfhöreranschluss, microSD-Slot und NFC", "Bei Amazon schon ab ca. 100–110 € (4G) bzw. rund 120–140 € (5G), IP64-Schutz"],
+    cons:["Nur HD+-Auflösung, breite Displayränder und mit 211 g recht schwer", "Nur 4 GB RAM in der Basisversion: Smartzone rät davon ab, die Leistung ist knapp", "Mono-Lautsprecher, kein eSIM, Ladegerät nicht im Lieferumfang"],
+    blurb:"Günstiges Zweitphone mit Mega-Akku und 120-Hz-Display, bei der Leistung aber knapp." },
   { id:"p165", name:"Realme 16 Pro+", price:378, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
     scores:{kamera:8, akku:8, leistung:7.5, display:7.5},
     pros:["Gute Verarbeitung mit IP68/IP69, sehr starke Hauptkamera", "Gute Zoom-Kamera, starke Laufzeit dank 7.000 mAh", "80-W-Netzteil im Lieferumfang, Dual-SIM plus eSIM (EU-Version)"],
@@ -1718,16 +1785,26 @@ const QUESTIONS = [
    KOPFHÖRER-DATENBANK
    ========================================================================= */
 const HEADPHONES = [
-  { id:"h1", name:"JBL Tune 510BT", price:30, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
-    scores:{klang:5.5, akku:7, anc:2, komfort:6.5},
-    pros:["Stärkster Bereich: Akku (7/10)"],
-    cons:["Schwächster Bereich: Geräuschunterdrückung (2/10 in unserer Wertung)"],
-    blurb:"Günstiger Bluetooth-Einstieg für den Alltag." },
-  { id:"h2", name:"Sony WH-CH520", price:50, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
-    scores:{klang:6, akku:7.5, anc:2, komfort:6.5},
-    pros:["Stärkster Bereich: Akku (7.5/10)"],
-    cons:["Schwächster Bereich: Geräuschunterdrückung (2/10 in unserer Wertung)"],
-    blurb:"Leichter Einsteiger-Kopfhörer mit langer Akkulaufzeit." },
+  { id:"h1", name:"JBL Tune 510BT", price:35, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
+    scores:{klang:5.5, akku:7.5, anc:2, komfort:6.5},
+    pros:["Einer der beliebtesten Kopfhörer bei Amazon (rund 4,5 Sterne aus fast 49.000 Bewertungen)", "Bis zu 40 Stunden Akku, leicht (ca. 160 g) und zusammenklappbar", "JBL-Pure-Bass-Sound, App-Anbindung, bei Amazon rund 33–35 € (Testnote 1,6 bei Test-Vergleiche.com)"],
+    cons:["Stiftung Warentest bewertet den Klang nur mit „befriedigend“, Bass stark überbetont", "Technisch veraltet (Bluetooth 5.0), Konnektivität nur durchschnittlich", "Nicht wasserfest, kein ANC"],
+    blurb:"Beliebter Billig-Kopfhörer mit viel Bass und langem Akku, technisch aber nicht mehr auf dem neuesten Stand." },
+  { id:"h306", name:"Marshall Major V", price:110, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
+    scores:{klang:6, akku:9.5, anc:1, komfort:8},
+    pros:["Extrem lange Akkulaufzeit (rund 100 Stunden) mit Schnellladefunktion und kabellosem Laden", "Stylisches Marshall-Design, klein, zierlich und sehr bequem auf dem Kopf", "Bluetooth LE Audio, Multipoint, Kabelanschluss möglich, bei Amazon deutlich unter der UVP von 149 €"],
+    cons:["Unausgewogener, bassbetonter Klang mit verwaschenen Mitten (Stiftung Warentest: 72 Punkte)", "Kein Noise Cancelling und keine App mit Einstellmöglichkeiten", "Ernüchternde Anrufqualität, Gummi-Logo wirkt etwas billig"],
+    blurb:"Stylischer On-Ear mit Akku-Rekord, aber nur durchschnittlichem Klang und ohne ANC." },
+  { id:"h307", name:"JBL Tour One M3", price:300, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
+    scores:{klang:7.5, akku:9.5, anc:7, komfort:7.5},
+    pros:["Riesige Akkulaufzeit: 40 Stunden mit ANC, bis 70 Stunden ohne, im Test teils über 75 Stunden", "Moderne Ausstattung mit LDAC, LE Audio und Auracast, verlustfreie Wiedergabe per USB-C", "Umfangreiche App mit 12-Band-Equalizer, Hörtest und Spatial Audio, leicht (278 g) und faltbar mit Hardcase"],
+    cons:["ANC nur solide: tiefes Brummen und plötzliche Geräuschspitzen dringen durch", "Viel Kunststoff mit hörbarem Knarzen, Kunstlederpolster werden schnell warm", "Klang angenehm, aber könnte detailreicher sein, keine Klinkenbuchse, Touchbedienung gewöhnungsbedürftig"],
+    blurb:"Ausdauernder Over-Ear mit Top-Ausstattung und Hardcase, aber mit nur solidem ANC (UVP 349,99 €)." },
+  { id:"h2", name:"Sony WH-CH520", price:35, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
+    scores:{klang:6, akku:9, anc:2, komfort:6.5},
+    pros:["Sehr leicht (147 g) und mit bis zu 50 Stunden Akku extrem ausdauernd", "Spaßiger, ausgewogener Klang, EQ und Funktionen in der Sony-App, Multipoint", "Bei Amazon meist zwischen 25 und 45 € (UVP rund 70 €), Testnote 2,1 bei Netzwelt"],
+    cons:["Nicht faltbar, Musik per Kabel nicht möglich", "Klang nicht besonders detailreich und teils mit leichtem Hall", "Auf Dauer etwas unbequem (On-Ear-Polster drücken), Windgeräusche gut hörbar"],
+    blurb:"Sehr günstiger On-Ear-Kopfhörer mit Rekord-Akku, ideal als Geschenk oder Zweitkopfhörer." },
   { id:"h3", name:"Soundcore Life Q30", price:65, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
     scores:{klang:6.5, akku:8, anc:6.5, komfort:7},
     pros:["Akku: sehr gut (8/10 in unserer Wertung)"],
@@ -1750,9 +1827,9 @@ const HEADPHONES = [
     blurb:"Offene In-Ear-Bauform mit iOS-Komfortfunktionen." },
   { id:"h7", name:"Samsung Galaxy Buds3 Pro", price:170, img:"", asin:"DEINE-ASIN-HIER", type:"in-ear",
     scores:{klang:8, akku:6.5, anc:8, komfort:7.5},
-    pros:["Klang: sehr gut (8/10 in unserer Wertung)", "Geräuschunterdrückung: sehr gut (8/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Akku (6.5/10 in unserer Wertung)"],
-    blurb:"Starke Ohrhörer mit sehr gutem ANC, ideal mit Galaxy-Handys." },
+    pros:["Wirkungsvolles ANC und guter Klang mit kräftigem Bass, sicherer Halt im Ohr", "Auracast, IP57-Schutz und großer Funktionsumfang mit Galaxy AI", "Preis seit dem Start deutlich gefallen (UVP 249 €, bei Amazon zuletzt ab ca. 120–180 €)"],
+    cons:["Hi-Res-Audio (SSC UHQ) und mehrere Funktionen nur mit Samsung-Geräten, keine App für iOS", "Akkulaufzeit nur durchschnittlich", "Nicht reparierbar, auffälliges Design mit LED-Blade"],
+    blurb:"Starke In-Ears für Galaxy-Nutzer mit gutem ANC, außerhalb des Samsung-Kosmos aber eingeschränkt." },
   { id:"h8", name:"Huawei FreeClip 2", price:200, img:"", asin:"DEINE-ASIN-HIER", type:"in-ear",
     scores:{klang:6.5, akku:6, anc:2, komfort:8.5},
     pros:["Komfort: sehr gut (8.5/10 in unserer Wertung)"],
@@ -1819,10 +1896,10 @@ const HEADPHONES = [
     cons:["Schwächster Bereich: Geräuschunterdrückung (6/10 in unserer Wertung)"],
     blurb:"Solide verarbeitetes Over-Ear-Modell im Mittelfeld." },
   { id:"h22", name:"Anker Soundcore Space One", price:99, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
-    scores:{klang:7, akku:8.5, anc:6.5, komfort:7.5},
-    pros:["Akku: sehr gut (8.5/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Geräuschunterdrückung (6.5/10 in unserer Wertung)"],
-    blurb:"Einer der besten Over-Ear-Kopfhörer unter 150 Euro." },
+    scores:{klang:7, akku:9, anc:6.5, komfort:7.5},
+    pros:["Einer der günstigsten Over-Ears mit Noise Cancelling, im Test gelobt für Preis-Leistung", "Sehr lange Laufzeit: bis zu 55 Stunden ohne und rund 40 Stunden mit ANC", "LDAC, faltbar und App mit Equalizer und regelbarer Umgebungsgeräusch-Kontrolle"],
+    cons:["ANC dämpft nur, Umgebungsgeräusche bleiben hörbar (Sony und Bose sind deutlich besser)", "Klang bassbetont, Oberbass dominant und Höhen teils anstrengend", "Mikrofon nur solide, Stimme wirkt am Telefon etwas dumpf, Kunststoffbauweise wirkt klobig"],
+    blurb:"Günstiger ANC-Over-Ear mit Akku-Rekord, aber mit Kompromissen bei Klang und ANC." },
   { id:"h23", name:"Xiaomi Redmi Buds 6 Pro", price:60, img:"", asin:"DEINE-ASIN-HIER", type:"in-ear",
     scores:{klang:6.5, akku:7, anc:6, komfort:7},
     pros:["Stärkster Bereich: Akku (7/10)"],
@@ -1903,11 +1980,11 @@ const HEADPHONES = [
     pros:["Rekord-Akkulaufzeit (über 80 Stunden im Test)", "Faltbar und leicht, Spatial Audio mit Head Tracking"],
     cons:["Kleine Ohrmuscheln, Sitz oft nicht ideal", "Klang nur durchschnittlich, kein ANC"],
     blurb:"Beliebter On-Ear-Kopfhörer ohne ANC, aber gutem Sound." },
-  { id:"h39", name:"Sony WH-CH720N", price:100, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
+  { id:"h39", name:"Sony WH-CH720N", price:80, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
     scores:{klang:7, akku:8, anc:7, komfort:7.5},
-    pros:["Akku: sehr gut (8/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Geräuschunterdrückung (7/10 in unserer Wertung)"],
-    blurb:"Leichter Allrounder mit gutem ANC für unter 100 Euro." },
+    pros:["Gutes Noise Cancelling für die Preisklasse und natürlicher Transparenzmodus", "Sehr leicht (192 g) und bequem, bis zu 35 Stunden Akku mit ANC (50 ohne)", "Multipoint, Kabelbetrieb möglich, Testnote 4 von 5 bei kopfhoerer.de"],
+    cons:["Nur SBC und AAC, kein LDAC", "Klang spaßig, aber nicht besonders detailreich, im Kabelbetrieb eher bedeckt", "Nicht faltbar, ohne Tragetasche, Tasten schwer zu ertasten"],
+    blurb:"Preiswerter ANC-Over-Ear von Sony: leicht, ausdauernd und für den Alltag völlig ausreichend." },
   { id:"h40", name:"JBL Tour Pro 3", price:204, img:"", asin:"DEINE-ASIN-HIER", type:"in-ear",
     scores:{klang:8, akku:7, anc:8, komfort:7.5},
     pros:["Gute Soundqualität, sehr gutes ANC und Transparenzmodus", "Viele Funktionen, Ladecase mit Touchscreen und Audio-Transmitter", "Bis zu 8 Stunden Laufzeit pro Ladung"],
@@ -1983,11 +2060,11 @@ const HEADPHONES = [
     pros:["Akku: sehr gut (8.5/10 in unserer Wertung)"],
     cons:["Keine klare Schwäche in unserer Wertung"],
     blurb:"Bass-fokussierte Kopfhörer mit langer Akkulaufzeit." },
-  { id:"h53", name:"Anker Soundcore Space One Pro", price:139, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
+  { id:"h53", name:"Anker Soundcore Space One Pro", price:159, img:"", asin:"DEINE-ASIN-HIER", type:"over-ear",
     scores:{klang:7.5, akku:8.5, anc:8, komfort:7.5},
-    pros:["Akku: sehr gut (8.5/10 in unserer Wertung)", "Geräuschunterdrückung: sehr gut (8/10 in unserer Wertung)"],
-    cons:["Keine klare Schwäche in unserer Wertung"],
-    blurb:"Verbesserte Pro-Version des beliebten Space One." },
+    pros:["Starke Akkulaufzeit (40 Stunden mit ANC, 60 ohne), kompakt faltbar", "Adaptives ANC, LDAC, Multipoint und Klangpersonalisierung in der App", "Sehr gute Sprachverständlichkeit beim Telefonieren, 3,5-mm-Anschluss"],
+    cons:["Sehr basslastig abgestimmt, im Vergleich zum Sony WH-1000XM6 wirkt der Klang flacher und weniger räumlich", "Keine Trageerkennung, kein IP-Schutz und keine Gestensteuerung", "Hardcase kostet 35 € Aufpreis, deutlich teurer als der Space One"],
+    blurb:"Faltbarer ANC-Over-Ear mit Top-Akku und LDAC, im Klang aber basslastig." },
   { id:"h54", name:"Google Pixel Buds A-Series", price:80, img:"", asin:"DEINE-ASIN-HIER", type:"in-ear",
     scores:{klang:6, akku:6, anc:2, komfort:7},
     pros:["Stärkster Bereich: Komfort (7/10)"],
@@ -2251,6 +2328,11 @@ const LAPTOPS = [
     pros:["Mobilität: sehr gut (8/10 in unserer Wertung)"],
     cons:["Schwächster Bereich: Akku (7/10 in unserer Wertung)"],
     blurb:"Einzigartiges, reparierbares Laptop-Konzept." },
+  { id:"l306", name:"Asus Zenbook A14 (Snapdragon X)", price:900, img:"", asin:"DEINE-ASIN-HIER", type:"alltag",
+    scores:{leistung:7, akku:9.5, display:9, mobilitaet:10},
+    pros:["Federleicht: nur 980 g mit robustem Ceraluminium-Gehäuse, Computer Bild: „extrem leicht, extrem viel Puste“ (1,7)", "Sehr starker Akku und leiser Betrieb, helles 14-Zoll-OLED-Display (1920 × 1200)", "Gute Alltagsleistung für Office, Browser und Streaming, bei MediaMarkt/Saturn ab ca. 900 € (UVP 1.199 €)"],
+    cons:["Durchwachsene Grafikleistung und nur moderate Webcam", "ARM-Chip rund 30 % hinter 12-Kern-Snapdragons, nicht jede Windows-Software läuft nativ", "Der Nachfolger mit Snapdragon X2 ist bereits erhältlich, der Preis war zum Start ambitioniert"],
+    blurb:"Ultraleichter OLED-Laptop mit Top-Akku für unterwegs, bei Leistung aber kein Kraftpaket." },
   { id:"l22", name:"Microsoft Surface Laptop 7", price:999, img:"", asin:"DEINE-ASIN-HIER", type:"business",
     scores:{leistung:8, akku:8.5, display:8.5, mobilitaet:8.5},
     pros:["Akku: sehr gut (bis zu 16 Stunden im Test)", "Display: sehr gut, helles 3:2-Display mit 600 Nits", "Elegante Verarbeitung, bei Amazon deutlich unter der ursprünglichen UVP"],
@@ -2424,11 +2506,6 @@ const LAPTOP_QUESTIONS = [
    POWERBANK-DATENBANK
    ========================================================================= */
 const POWERBANKS = [
-  { id:"pb1", name:"Anker Zolo 20k", price:30, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
-    scores:{kapazitaet:8, ladeleistung:5.5, mobilitaet:8, ausstattung:7.5},
-    pros:["Kapazität: sehr gut (8/10 in unserer Wertung)", "Mobilität: sehr gut (8/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Ladeleistung (5.5/10 in unserer Wertung)"],
-    blurb:"Aktueller Testsieger im Budget-Segment." },
   { id:"pb3", name:"Ugreen Nexode 12.000mAh 100W", price:43, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
     scores:{kapazitaet:6, ladeleistung:9, mobilitaet:7.5, ausstattung:6.5},
     pros:["Ladeleistung: sehr gut (9/10 in unserer Wertung)"],
@@ -2470,20 +2547,20 @@ const POWERBANKS = [
     cons:["Schwächster Bereich: Kapazität (5.5/10 in unserer Wertung)"],
     blurb:"Beste MagSafe-Powerbank laut Tests." },
   { id:"pb10", name:"Anker Prime 20.000mAh 200W", price:72, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
-    scores:{kapazitaet:8, ladeleistung:9.5, mobilitaet:6, ausstattung:9},
-    pros:["Ladeleistung: sehr gut (9.5/10 in unserer Wertung)", "Ausstattung: sehr gut (9/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Mobilität (6/10 in unserer Wertung)"],
-    blurb:"High-End-Powerbank mit großem Display und sehr hoher Ladeleistung." },
+    scores:{kapazitaet:7.5, ladeleistung:9.5, mobilitaet:6, ausstattung:9},
+    pros:["Starke 200 W Gesamtleistung (2× USB-C mit je 100 W plus USB-A), lädt auch Laptops", "SuperVOOC-Unterstützung für Oppo, OnePlus und Realme, viele Ladeprotokolle", "Hochwertige Verarbeitung und praktisches Display mit Leistungsanzeige"],
+    cons:["Keine dauerhaften 200 W: unter Last drosselt die Powerbank, das Gehäuse wird bis etwa 60 °C warm", "Groß und schwer (rund 517 g)", "Nutzbare Energie im Test nur rund 52 Wh bei 200 W (72 % der Herstellerangabe von 72 Wh)"],
+    blurb:"Leistungsmonster mit Display für Smartphone und Laptop, UVP 140 €, bei Amazon deutlich günstiger." },
   { id:"pb11", name:"Ugreen MagFlow Magnetic Wireless 10.000mAh", price:50, img:"", asin:"DEINE-ASIN-HIER", type:"magnetic",
     scores:{kapazitaet:5.5, ladeleistung:6, mobilitaet:8.5, ausstattung:7.5},
     pros:["Mobilität: sehr gut (8.5/10 in unserer Wertung)"],
     cons:["Schwächster Bereich: Kapazität (5.5/10 in unserer Wertung)"],
     blurb:"Magnetische kabellose Powerbank fürs iPhone." },
-  { id:"pb12", name:"Anker Nano Powerbank (10K, 45W)", price:40, img:"", asin:"DEINE-ASIN-HIER", type:"compact",
+  { id:"pb12", name:"Anker Nano Powerbank (10K, 45W)", price:45, img:"", asin:"DEINE-ASIN-HIER", type:"compact",
     scores:{kapazitaet:5.5, ladeleistung:6.5, mobilitaet:8, ausstattung:7},
-    pros:["Mobilität: sehr gut (8/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Kapazität (5.5/10 in unserer Wertung)"],
-    blurb:"Kompakt mit praktischem eingebautem, einziehbarem Kabel." },
+    pros:["Sehr kompakt (81,5 × 51 × 36 mm) mit integriertem, ausziehbarem 70-cm-USB-C-Kabel und Trageschlaufe", "45 Watt reichen laut Macwelt auch für ein MacBook, Kabel auf 20.000 Zyklen getestet", "Testbericht.de: 87/100 (gut), Gehäuse aus rund 80 % recyceltem Kunststoff"],
+    cons:["Mit 10.000 mAh nur kleine Kapazität (reicht für etwa zwei Handyladungen)", "Mit ca. 45–50 € (UVP 49,99 €) kein Schnäppchen", "Integriertes Kabel ist nur USB-C"],
+    blurb:"Kompakte 45-Watt-Powerbank mit Einzugskabel für Smartphone, Tablet und Ultrabook." },
   { id:"pb13", name:"Baseus Blade 20.000mAh", price:65, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
     scores:{kapazitaet:8, ladeleistung:8, mobilitaet:7, ausstattung:7},
     pros:["Kapazität: sehr gut (8/10 in unserer Wertung)", "Ladeleistung: sehr gut (8/10 in unserer Wertung)"],
@@ -2539,11 +2616,6 @@ const POWERBANKS = [
     pros:["Mobilität: sehr gut (9/10 in unserer Wertung)"],
     cons:["Schwächster Bereich: Ladeleistung (5/10 in unserer Wertung)"],
     blurb:"Kleinere Zolo-Variante für die Hosentasche." },
-  { id:"pb25", name:"Belkin BoostCharge 20.000mAh", price:60, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
-    scores:{kapazitaet:7.5, ladeleistung:7.5, mobilitaet:6.5, ausstattung:7},
-    pros:["Stärkster Bereich: Kapazität (7.5/10)"],
-    cons:["Schwächster Bereich: Mobilität (6.5/10 in unserer Wertung)"],
-    blurb:"Zuverlässige Markenqualität von Belkin." },
   { id:"pb26", name:"Xtorm XR3 20.000mAh", price:65, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
     scores:{kapazitaet:7.5, ladeleistung:8, mobilitaet:6.5, ausstattung:7.5},
     pros:["Ladeleistung: sehr gut (8/10 in unserer Wertung)"],
@@ -2586,9 +2658,9 @@ const POWERBANKS = [
     blurb:"Sehr flache MagSafe-Powerbank mit Ständerfunktion." },
   { id:"pb35", name:"Anker Nano 5.000mAh Slim", price:40, img:"", asin:"DEINE-ASIN-HIER", type:"compact",
     scores:{kapazitaet:4.5, ladeleistung:5.5, mobilitaet:9.5, ausstattung:6},
-    pros:["Mobilität: sehr gut (9.5/10 in unserer Wertung)"],
-    cons:["Schwächster Bereich: Kapazität (4.5/10 in unserer Wertung)"],
-    blurb:"Extrem dünne Powerbank für die Hosentasche." },
+    pros:["Superschlank (nur ca. 8,6 mm) und magnetisch mit Qi2 und 15 W kabellosem Laden", "Zusätzlich USB-C mit 20 W, bei Amazon zuletzt im Angebot für ca. 40 € (UVP 49,99 €)", "MagSafe-kompatibel: haftet per Magnet am Handy, kein Kabel nötig"],
+    cons:["Nur 5.000 mAh: ein Teil einer Ladung, kein Dauerbegleiter", "Kabelloses Laden ist langsamer als per Kabel", "UVP von 49,99 € für die kleine Kapazität eher hoch"],
+    blurb:"Dünne Magnet-Powerbank für ein paar Prozent Extra-Akku unterwegs." },
   { id:"pb36", name:"Samsung EB-P4520", price:35, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
     scores:{kapazitaet:6.5, ladeleistung:6, mobilitaet:7.5, ausstattung:6},
     pros:["Stärkster Bereich: Mobilität (7.5/10)"],
@@ -2687,6 +2759,26 @@ const BT_SPEAKERS = [
     pros:["Testsieger-Allrounder mit IP68, extrem robust", "Bis zu 28 Stunden Akku, Auracast und Powerbank-Funktion"],
     cons:["Mit ca. 990 g recht schwer", "Kein Klinkenanschluss"],
     blurb:"Der beliebteste Allrounder (UVP 199 €, oft günstiger)." },
+  { id:"bt10", name:"JBL Xtreme 4", price:199, img:"", asin:"DEINE-ASIN-HIER", type:"party",
+    scores:{klang:8.5, akku:8.5, robustheit:8.5, mobilitaet:6},
+    pros:["Kräftiger, ausgeglichener Klang, verzerrt auch bei hoher Lautstärke kaum", "Lange Akkulaufzeit, kann als Powerbank genutzt werden", "PartyBoost und Auracast zum Koppeln mit weiteren JBL-Boxen"],
+    cons:["Deutlich größer und schwerer als der JBL Charge 6", "Netzwelt sieht trotz höherem Preis keine entscheidenden Vorteile bei Klang oder Akku gegenüber dem Charge 6", "Hoher Preis (rund 199 €)"],
+    blurb:"Kraftvoller Riese für Garten und Party, aber im Vergleich zum Charge 6 kaum mehr Gegenwert." },
+  { id:"bt11", name:"Bose SoundLink Max", price:270, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
+    scores:{klang:9, akku:7, robustheit:8, mobilitaet:6},
+    pros:["Klang-Tipp im Vergleich: großer Stereo-Sound mit aptX für Terrasse und Wohnzimmer", "Kompakte Bauform, wasserdicht und spritzwassergeschützt", "Testnote 1,6 (gut) bei Testberichte.de"],
+    cons:["Mit rund 270 € sehr teuer", "Groß und schwer, eher für zu Hause und den Garten als für die Rucksack-Tour", "Akku mit rund 20 Stunden nur durchschnittlich für diese Größe"],
+    blurb:"Klangstärkster Bluetooth-Lautsprecher dieser Liste, wenn Klang wichtiger ist als Gewicht." },
+  { id:"bt13", name:"Sony ULT Field 3", price:110, img:"", asin:"DEINE-ASIN-HIER", type:"party",
+    scores:{klang:7.5, akku:8.5, robustheit:9, mobilitaet:6.5},
+    pros:["ULT-Modus bringt spürbar mehr Bass und eine breitere Bühne, hochwertiges schlichtes Design", "IP67, stoßfest und bis zu 24 Stunden Akku, lädt per USB-C auch andere Geräte", "Sound-Connect-App mit 7-Band-Equalizer, 83 von 100 Punkten bei Testbericht.de, bei Amazon rund 108 € (UVP 199,99 €)"],
+    cons:["Ohne ULT-Modus eher dünn, mit ULT-Modus Bass etwas undefiniert", "Bei hoher Lautstärke Kompression und teils harte Höhen", "Nur AAC und SBC (kein LDAC), kein Auracast, nur Sonys eigenes Party Connect"],
+    blurb:"Robuste Outdoor-Box mit kräftigem Bass und langer Laufzeit, klanglich aber nur gutes Mittelmaß." },
+  { id:"bt14", name:"Soundcore Motion Boom Plus", price:130, img:"", asin:"DEINE-ASIN-HIER", type:"party",
+    scores:{klang:7.5, akku:8.5, robustheit:8.5, mobilitaet:5},
+    pros:["Sehr laut und kräftig: 80 Watt mit zwei 30-Watt-Woofern, im Netzwelt-Test Note 2,4 (gut)", "Robust: IP67, überstand im Test einen Sturz aus rund 1,5 m ohne Spuren", "Akku bis zu 20 Stunden laut Hersteller, BassUp-Funktion und Equalizer in der App, Preis-Leistungs-Tipp"],
+    cons:["Sehr groß und schwer (rund 2,3 kg), wenig mobil", "Design Geschmackssache, wirkt eher wie eine Ghettoblaster-Plastikbox", "Kein HiFi-Lautsprecher: eher Party und Pool als feiner Klang für Musikkenner"],
+    blurb:"Günstige Alternative zur JBL Boombox für Pool und Strand, bei Amazon deutlich unter der UVP von 180 €." },
   { id:"bt2", name:"Marshall Emberton III", price:145, img:"", asin:"DEINE-ASIN-HIER", type:"allrounder",
     scores:{klang:8, akku:9.5, robustheit:8.5, mobilitaet:7.5},
     pros:["Über 30 Stunden Akku", "Ikonisches Design mit IP67"],
@@ -2698,10 +2790,10 @@ const BT_SPEAKERS = [
     cons:["Laufzeit nur rund 10 Stunden gemessen"],
     blurb:"Bester Klang in kleiner Box laut Tests." },
   { id:"bt4", name:"JBL Flip 7", price:105, img:"", asin:"DEINE-ASIN-HIER", type:"compact",
-    scores:{klang:7.5, akku:7, robustheit:9.5, mobilitaet:8},
-    pros:["IP68 staub- und wasserdicht, Tragetasche im Lieferumfang", "Handlich mit kräftigem JBL-Sound und Auracast-Verbund"],
-    cons:["Nicht mit PartyBoost des Flip 6 kompatibel (nur Auracast)", "Klang mit etwas Luft nach oben"],
-    blurb:"Der Klassiker in der neuen Generation." },
+    scores:{klang:8, akku:6.5, robustheit:9.5, mobilitaet:8},
+    pros:["Kräftiger, sauberer Klang mit 7-Band-Equalizer, im Test 84/100 Punkte (gut)", "Robust: IP68, sturzsicher bis 1 m, Schlaufe per Pushlock tauschbar", "Multipoint, Auracast, Lossless-Audio über USB-C; bei Amazon 4,7 Sterne aus mehr als 3.700 Bewertungen"],
+    cons:["Akku nur rund 14 Stunden, die Konkurrenz hält länger", "Kein PartyBoost mehr, keine Kopplung mit älteren JBL-Boxen", "Playtime Boost schwächt den Bass, kein Mitteltöner und keine Freisprechfunktion"],
+    blurb:"Kompakter Allrounder mit starkem Klang und IP68, bei Amazon für rund 100 € (UVP 150 €)." },
   { id:"bt5", name:"JBL Clip 5", price:80, img:"", asin:"DEINE-ASIN-HIER", type:"compact",
     scores:{klang:6.5, akku:7, robustheit:8, mobilitaet:10},
     pros:["Mit Karabiner am Rucksack", "Sehr leicht und günstig"],
@@ -3282,21 +3374,11 @@ const TABLETS = [
     pros:["Leistung: sehr gut (9.5/10 in unserer Wertung)", "Display: sehr gut (9.5/10 in unserer Wertung)"],
     cons:["Hoher Anschaffungspreis", "Vorgängermodell: Nachfolger iPad Pro M5 bereits erhältlich"],
     blurb:"Apples Top-Tablet mit unerreichter Verarbeitungsqualität." },
-  { id:"t35", name:"Apple iPad Pro (M5, 11 Zoll)", price:959, img:"", asin:"DEINE-ASIN-HIER", type:"premium-pro",
-    scores:{leistung:10, akku:8.5, display:9.5, mobilitaet:8},
-    pros:["Tandem-OLED mit 120 Hz und 1.600 Nits, M5-Chip mit 12 GB RAM (rund 16.400 Punkte im Geekbench Multicore)", "Wi-Fi 7 und 5G per eSIM, Thunderbolt-Anschluss, leichter und dünner als das iPad Air", "Testnote 1,2 bei billiger.de, bei Amazon bereits ab ca. 959–989 € (UVP 1.099 €)"],
-    cons:["Sehr hoher Preis, Pencil Pro (149 €) und Magic Keyboard (349 €) kosten extra", "Für Besitzer des M4-Modells lohnt der Wechsel nicht, Speicher nicht erweiterbar", "Schwächen bei den Kameras, nur die teuren Varianten haben alle Features"],
-    blurb:"Schnellstes Tablet auf dem Markt mit Tandem-OLED, aber teuer und für M4-Besitzer kein Muss." },
   { id:"t3", name:"Apple iPad Air (M3, 11 Zoll)", price:499, img:"", asin:"DEINE-ASIN-HIER", type:"premium-pro",
     scores:{leistung:8.5, akku:8.5, display:8.5, mobilitaet:8},
     pros:["Leistung: sehr gut (8.5/10 in unserer Wertung)", "Akku: sehr gut (8.5/10 in unserer Wertung)"],
     cons:["Auslaufmodell: Nachfolger iPad Air M4 bereits erhältlich"],
     blurb:"Ideal für alle im Apple-Ökosystem, starke Alltagsleistung." },
-  { id:"t34", name:"Apple iPad Air (M4, 11 Zoll)", price:570, img:"", asin:"DEINE-ASIN-HIER", type:"premium-pro",
-    scores:{leistung:9, akku:7, display:7.5, mobilitaet:8.5},
-    pros:["M4-Chip mit 12 GB RAM: starke Leistung, 4K-Videoschnitt läuft flüssig", "Wi-Fi 7 (Apple N1), Apple Pencil Pro und 4K60-Videoaufnahme, Frontkamera an der Längsseite", "Handlich (rund 464 g), bei Amazon ab ca. 560–585 € statt UVP 649 €"],
-    cons:["Nur 60-Hz-IPS-Display ohne HDR (500 Nits beim 11-Zoll-Modell)", "Videolaufzeit im Test nur rund 4,5 Stunden, im Alltag besser", "Kaum Neuerungen gegenüber dem M3, Magic Keyboard (329 €) und Pencil kosten extra"],
-    blurb:"Handliches Allround-iPad mit M4-Power, aber ohne ProMotion-Display." },
   { id:"t4", name:"OnePlus Pad 3", price:500, img:"", asin:"DEINE-ASIN-HIER", type:"premium-pro",
     scores:{leistung:8, akku:8, display:8, mobilitaet:7.5},
     pros:["Leistung: sehr gut (8/10 in unserer Wertung)", "Akku: sehr gut (8/10 in unserer Wertung)"],
@@ -3307,6 +3389,16 @@ const TABLETS = [
     pros:["Solides Einsteiger-iPad mit 11-Zoll-Liquid-Retina-Display", "Unterstützt Apple Pencil (USB-C) und Magic Keyboard Folio"],
     cons:["Chip älter als bei iPad Air und Pro", "Apple-Preis zuletzt auf 499 € gestiegen"],
     blurb:"Günstigster Einstieg ins Apple-Tablet-Ökosystem." },
+  { id:"t36", name:"Xiaomi Pad 8", price:340, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
+    scores:{leistung:8.5, akku:8.5, display:8.5, mobilitaet:8.5},
+    pros:["Klassenbeste Leistung für den Preis dank Snapdragon 8s Gen 4, im Test Note 1,8 (gut)", "Exzellentes 11,2-Zoll-IPS-Display mit 3200 × 2136 Pixeln und 144 Hz, schlank und hochwertig (485 g)", "Starker 9.200-mAh-Akku mit guter Ladegeschwindigkeit, bei Amazon und Co. ab ca. 325–370 €"],
+    cons:["Kein Ladegerät, kein Case und keine Schutzfolie im Lieferumfang", "In Deutschland nur mit 8 GB RAM erhältlich, keine IP-Zertifizierung", "Kameras nur durchschnittlich, kaum Neuerungen gegenüber dem Pad 7"],
+    blurb:"Android-Tablet mit dem besten Preis-Leistungs-Verhältnis, aber mit abgespecktem Lieferumfang." },
+  { id:"t37", name:"Xiaomi Pad 8 Pro", price:475, img:"", asin:"DEINE-ASIN-HIER", type:"premium-pro",
+    scores:{leistung:9.5, akku:8.5, display:8.5, mobilitaet:8},
+    pros:["Sehr starke Leistung dank Snapdragon 8 Elite, 144-Hz-Display in 3,2K", "9.200-mAh-Akku mit 67-Watt-Laden und ausgezeichnete Quad-Lautsprecher", "Fingerabdruck-Scanner im Powerbutton, Stiftunterstützung, im Test „sehr gut“ (89 %)"],
+    cons:["LCD statt OLED, eingeschränkte Blickwinkelstabilität", "Keine 5G-Version, kein GPS-Empfang, kein Kopfhöreranschluss, keine IP-Zertifizierung", "Kameras unter den Erwartungen, Software-Support kürzer als bei Samsung"],
+    blurb:"Flaggschiff-Tablet für rund 470 € mit viel Leistung, aber ohne OLED und 5G." },
   { id:"t6", name:"Xiaomi Pad 7", price:266, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
     scores:{leistung:7.5, akku:8, display:8, mobilitaet:8},
     pros:["Schneller Snapdragon 7+ Gen 3, sehr gutes 3:2-Display (3200 x 2136)", "Lange Akkulaufzeit und Stylus-Unterstützung", "Platz 1 in Notebookchecks Rangliste der Tablets unter 300 €"],
@@ -3372,6 +3464,11 @@ const TABLETS = [
     pros:["Mobilität: sehr gut (8.5/10 in unserer Wertung)"],
     cons:["Schwächster Bereich: Leistung (3.5/10 in unserer Wertung)"],
     blurb:"Günstigstes Einsteiger-Tablet, ideal für einfache Aufgaben." },
+  { id:"t38", name:"Samsung Galaxy Tab S10 Lite", price:295, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
+    scores:{leistung:6, akku:8.5, display:7.5, mobilitaet:8.5},
+    pros:["S Pen im Lieferumfang und sieben Jahre Software-Updates, 36 Monate Garantie bei Amazon", "Hochwertiges Aluminium-Unibody mit IP42-Tropfwasserschutz, helles Display mit 90 Hz", "Gute Akkulaufzeit (im Test rund 15,5 Stunden im WLAN), im Test „gut“ (Note 1,8 bei Testberichte.de)"],
+    cons:["Der betagte Exynos 1380 mit nur 6 GB RAM bremst spürbar", "Nur Wi-Fi 6, bei Kamera und USB-Standard abgespeckt", "Bei Amazon rund 280–300 € statt UVP 399 €: zum Start zu teuer, Xiaomi Pad 7 bietet mehr Leistung"],
+    blurb:"Solides Samsung-Tablet mit S Pen und langem Support, aber mit schwacher Leistung." },
   { id:"t19", name:"Samsung Galaxy Tab A11+", price:205, img:"", asin:"DEINE-ASIN-HIER", type:"standard",
     scores:{leistung:6, akku:7.5, display:7, mobilitaet:7.5},
     pros:["Starker Akku (knapp 10 Stunden), lädt in unter 2 Stunden", "Flotte Hardware (Dimensity 7300) und sieben Jahre Updates bis 2032", "Großes, scharfes Display und vier Lautsprecher mit Dolby Atmos"],
@@ -3505,6 +3602,11 @@ const SMARTWATCHES = [
     pros:["Body-Battery- und Health-Snapshot-Funktionen", "Deutlich längere Akkulaufzeit als Apple oder Samsung"],
     cons:["Weniger elegant/hochwertig als Premium-Konkurrenz"],
     blurb:"Laut Tests die beste Allround-Smartwatch für Fitness-Fans, plattformunabhängig." },
+  { id:"w32", name:"Amazfit Active 2", price:85, img:"", asin:"DEINE-ASIN-HIER", type:"watch-fitness",
+    scores:{akku:7.5, display:8, fitness:8.5, qualitaet:7.5},
+    pros:["Starke Fitnessfunktionen: GPS, Offline-Karten und 164 Sportarten, genaue Messwerte", "Helles AMOLED-Display (rund 1.900 Nits), sehr leicht und kaum spürbar am Handgelenk", "Preis-Leistungs-Tipp: Stiftung Warentest 2,2 (gut), bei Amazon rund 70–100 € (UVP 100 €)"],
+    cons:["Schwach bei Smart-Funktionen: eingeschränkte Musikfunktion, keine Erweiterungs-Apps (CHIP)", "Bezahlfunktion nur in der Premium-Version", "Akku hält im Alltag rund fünf Tage (Computer Bild), kein Stromsparmodus, Ladekabel nicht im Lieferumfang"],
+    blurb:"Günstige Fitness-Smartwatch mit GPS und Offline-Karten, bei den Smart-Funktionen aber abgespeckt." },
   { id:"w8", name:"Amazfit Active Max", price:129, img:"", asin:"DEINE-ASIN-HIER", type:"watch-fitness",
     scores:{akku:9, display:6.5, fitness:7.5, qualitaet:6},
     pros:["Sehr günstiger Einstieg mit erstaunlich viel Funktionsumfang", "Lange Akkulaufzeit auch im Budget-Segment"],
@@ -4074,6 +4176,19 @@ function specRow(label, value, iconKey) {
     </div>`;
 }
 
+// Aus den Bewertungen abgeleitete Plus/Minus-Zeilen lesbarer formulieren (die Zahlen bleiben unverändert).
+function tkCleanPC(t) {
+  let m;
+  if ((m = /^Stärkster Bereich: (.+?) \(([\d.]+)\/10\)$/.exec(t))) return m[1] + ": eine Stärke dieses Modells (" + m[2] + "/10)";
+  if ((m = /^Schwächster Bereich: (.+?) \(([\d.]+)\/10(?: in unserer Wertung)?\)$/.exec(t))) {
+    const v = parseFloat(m[2]);
+    return m[1] + ": " + (v < 5 ? "eher schwach" : (v < 7 ? "nur durchschnittlich" : "etwas schwächer als der Rest")) + " (" + m[2] + "/10)";
+  }
+  if ((m = /^(.+?): (sehr gut|gut|solide|durchschnittlich|schwach) \(([\d.]+)\/10 in unserer Wertung\)$/.exec(t))) return m[1] + ": " + m[2] + " (" + m[3] + "/10)";
+  if (t === "Keine klare Schwäche in unserer Wertung") return "Keine auffällige Schwäche";
+  return String(t).replace(" in unserer Wertung", "");
+}
+
 function prosConsHtml(phone) {
   const pros = (phone.pros && phone.pros.length) ? phone.pros : ["Noch keine Plus-Punkte eingetragen"];
   const cons = (phone.cons && phone.cons.length) ? phone.cons : ["Noch keine Minus-Punkte eingetragen"];
@@ -4081,11 +4196,11 @@ function prosConsHtml(phone) {
     <div class="pros-cons">
       <div class="pc-col pc-pros">
         <span class="pc-title">Plus</span>
-        <ul>${pros.map(p => `<li>${p}</li>`).join("")}</ul>
+        <ul>${pros.map(p => `<li>${tkCleanPC(p)}</li>`).join("")}</ul>
       </div>
       <div class="pc-col pc-cons">
         <span class="pc-title">Minus</span>
-        <ul>${cons.map(c => `<li>${c}</li>`).join("")}</ul>
+        <ul>${cons.map(c => `<li>${tkCleanPC(c)}</li>`).join("")}</ul>
       </div>
     </div>`;
 }
@@ -4208,6 +4323,7 @@ function resultCard(item, rank, isBestMatch) {
       </div>
       <p class="blurb">${item.blurb}</p>
       ${matchReasonHtml(item)}
+      <button type="button" class="tk-detail-link" onclick="openDetail('${item.id}')">Details &amp; Profil ansehen ›</button>
       ${toolsHtml(item)}
       ${prosConsHtml(item)}
       <div class="specs-grid">
@@ -4331,8 +4447,8 @@ function runSearch(q) {
     cfg.products.forEach(p => { if (!p) return; const n = p.name.toLowerCase(); if (tokens.every(t => n.includes(t))) hits.push({ p, cat: c.name }); });
   });
   if (!hits.length) { box.innerHTML = '<p class="sr-empty">Kein Treffer. Wähle unten eine Kategorie für eine persönliche Empfehlung.</p>'; return; }
-  box.innerHTML = hits.slice(0, 8).map(h => `<a class="sr-item" href="${_esc(productUrl(h.p))}" target="_blank" rel="sponsored noopener noreferrer">
-      <span class="sr-name">${_esc(h.p.name)}</span><span class="sr-meta">${_esc(h.cat)} · ab ${h.p.price} €</span></a>`).join("")
+  box.innerHTML = hits.slice(0, 8).map(h => `<button type="button" class="sr-item" onclick="openDetail('${h.p.id}')">
+      <span class="sr-name">${_esc(h.p.name)}</span><span class="sr-meta">${_esc(h.cat)} · ab ${h.p.price} € · Details ansehen</span></button>`).join("")
     + (hits.length > 8 ? `<p class="sr-empty">+ ${hits.length - 8} weitere Treffer, Suche verfeinern.</p>` : "");
 }
 let resultsShown = 5, brandFilter = null, _brandList = [], compareIds = [], _favMem = null;
@@ -4380,13 +4496,18 @@ function renderCompare(app) {
   const minPrice = Math.min(...items.map(p => p.price));
   const rows = keys.map(k => { const v = items.map(p => p.scores[k]), mx = Math.max(...v.filter(x => x != null));
     return `<tr><th>${SPEC_LABELS[k] || k}</th>${v.map(x => `<td class="${x != null && x === mx && items.length > 1 ? "best" : ""}">${x != null ? x + "/10" : "–"}</td>`).join("")}</tr>`; }).join("");
+  const common = keys.filter(k => items.every(p => typeof p.scores[k] === "number"));
+  const cols = ["#FF9900", "#4DD0E1", "#BA8FFF"];
+  const radar = (items.length >= 2 && common.length >= 3)
+    ? `<div class="tk-radar-wrap fade-in">${radarMulti(items, common)}</div><div class="tk-legend">${items.slice(0, 3).map((p, i) => `<span style="--c:${cols[i]}">${_esc(p.name)}</span>`).join("")}</div>` : "";
   app.innerHTML = `<h2 class="q-title fade-in">Vergleich</h2>
+    ${radar}
     <div class="cmp-wrap fade-in"><table class="cmp-table">
       <tr><th></th>${items.map(p => `<td class="cmp-name">${_esc(p.name)}</td>`).join("")}</tr>
       <tr><th>Preis</th>${items.map(p => `<td class="${p.price === minPrice && items.length > 1 ? "best" : ""}">ab ${formatPrice(p.price)} €</td>`).join("")}</tr>
       ${rows}
-      <tr><th>Stärken</th>${items.map(p => `<td class="cmp-small">${p.pros.slice(0, 2).map(_esc).join("<br>")}</td>`).join("")}</tr>
-      <tr><th>Schwäche</th>${items.map(p => `<td class="cmp-small">${p.cons.slice(0, 1).map(_esc).join("")}</td>`).join("")}</tr>
+      <tr><th>Stärken</th>${items.map(p => `<td class="cmp-small">${p.pros.slice(0, 2).map(t => _esc(tkCleanPC(t))).join("<br>")}</td>`).join("")}</tr>
+      <tr><th>Schwäche</th>${items.map(p => `<td class="cmp-small">${p.cons.slice(0, 1).map(t => _esc(tkCleanPC(t))).join("")}</td>`).join("")}</tr>
       <tr><th></th>${items.map(p => `<td>${amazonLink(p, "Amazon →")}</td>`).join("")}</tr>
     </table></div>
     <p class="price-disclaimer">Preise sind Richtwerte (Stand: November 2026). Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
@@ -4596,6 +4717,7 @@ function renderNow() {
         <div id="searchResults" class="search-results" aria-live="polite"></div>
       </div>
       <div class="cat-grid">${cards}</div>
+      ${tipsHtml()}
       <div class="stats-bar stats-compact fade-in">
         <div class="stat"><span class="stat-num count-up" data-target="${totalProducts}">0</span><span class="stat-label">Produkte</span></div>
         <div class="stat-divider"></div>
@@ -4961,6 +5083,114 @@ function initBackToTop() {
     });
   }, { passive: true });
 }
+
+/* ---- Produkt-Details mit Radar und Redaktions-Tipps ---- */
+const TK_TIPS = [
+  { id: "p33",  tag: "Preis-Leistung" },
+  { id: "p19",  tag: "Kamera-Tipp" },
+  { id: "p303", tag: "Unter 100 €" },
+  { id: "h302", tag: "ANC unter 100 €" },
+  { id: "w29",  tag: "Tracker unter 35 €" },
+  { id: "t29",  tag: "Tablet-Tipp" },
+  { id: "l305", tag: "Notebook-Tipp" },
+  { id: "pb52", tag: "Powerbank-Tipp" }
+];
+function tipsHtml() {
+  const tiles = TK_TIPS.map(t => {
+    const p = findProduct(t.id); if (!p) return "";
+    const plus = (p.pros && p.pros[0]) ? p.pros[0] : p.blurb;
+    return `<button type="button" class="tk-tip" onclick="openDetail('${p.id}')">
+      <span class="tk-chip">${_esc(t.tag)}</span>
+      <span class="tk-tip-name">${_esc(p.name)}</span>
+      <span class="tk-tip-price">ab ${formatPrice(p.price)} €</span>
+      <span class="tk-tip-plus">${_esc(plus)}</span>
+      <span class="tk-tip-more">Plus, Minus &amp; Profil ›</span></button>`;
+  }).join("");
+  if (!tiles) return "";
+  return `<section class="tk-tips fade-in" id="tipps" aria-label="Redaktions-Tipps">
+    <div class="tk-tips-head"><h2>Redaktions-Tipps</h2></div>
+    <p class="tk-tips-sub">Nach Testdaten ausgewählt · Preise ändern sich, aktuellen Preis bei Amazon prüfen</p>
+    <div class="tk-tip-row">${tiles}</div></section>`;
+}
+
+function radarSvg(scores, keys) {
+  const n = keys.length, cx = 150, cy = 115, R = 66;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+  const f = v => v.toFixed(1);
+  let grid = "";
+  [0.2, 0.4, 0.6, 0.8, 1].forEach(g => { grid += `<polygon class="rd-grid" points="${keys.map((k, i) => pt(i, R * g).map(f).join(",")).join(" ")}"/>`; });
+  const axes = keys.map((k, i) => { const p = pt(i, R); return `<line class="rd-axis" x1="${cx}" y1="${cy}" x2="${f(p[0])}" y2="${f(p[1])}"/>`; }).join("");
+  const val = k => Math.max(0.5, Math.min(10, scores[k] || 0));
+  const poly = keys.map((k, i) => pt(i, R * val(k) / 10).map(f).join(",")).join(" ");
+  const dots = keys.map((k, i) => { const p = pt(i, R * val(k) / 10); return `<circle class="rd-dot" cx="${f(p[0])}" cy="${f(p[1])}" r="3.2"/>`; }).join("");
+  const labels = keys.map((k, i) => {
+    const p = pt(i, R + 16); const a = p[0] < cx - 6 ? "end" : (p[0] > cx + 6 ? "start" : "middle");
+    return `<text class="rd-label" x="${f(p[0])}" y="${f(p[1])}" text-anchor="${a}">${_esc(SPEC_LABELS[k] || k)}</text>`;
+  }).join("");
+  return `<svg class="tk-radar" viewBox="0 0 300 230" role="img" aria-label="Bewertungsprofil">${grid}${axes}<polygon class="rd-shape" points="${poly}"/>${dots}${labels}</svg>`;
+}
+function radarMulti(items, keys) {
+  const n = keys.length, cx = 150, cy = 115, R = 66;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+  const f = v => v.toFixed(1);
+  let g = "";
+  [0.2, 0.4, 0.6, 0.8, 1].forEach(x => { g += `<polygon class="rd-grid" points="${keys.map((k, i) => pt(i, R * x).map(f).join(",")).join(" ")}"/>`; });
+  const axes = keys.map((k, i) => { const p = pt(i, R); return `<line class="rd-axis" x1="${cx}" y1="${cy}" x2="${f(p[0])}" y2="${f(p[1])}"/>`; }).join("");
+  const shapes = items.slice(0, 3).map((p, si) => `<polygon class="rd-s${si}" points="${keys.map((k, i) => pt(i, R * Math.max(0.5, Math.min(10, p.scores[k] || 0)) / 10).map(f).join(",")).join(" ")}"/>`).join("");
+  const labels = keys.map((k, i) => { const p = pt(i, R + 16); const a = p[0] < cx - 6 ? "end" : (p[0] > cx + 6 ? "start" : "middle"); return `<text class="rd-label" x="${f(p[0])}" y="${f(p[1])}" text-anchor="${a}">${_esc(SPEC_LABELS[k] || k)}</text>`; }).join("");
+  return `<svg class="tk-radar" viewBox="0 0 300 230" role="img" aria-label="Vergleich der Bewertungsprofile">${g}${axes}${shapes}${labels}</svg>`;
+}
+function tkSimilar(p) {
+  const ck = catOf(p.id), cfg = CATALOG[ck]; if (!cfg) return "";
+  const real = x => !(x.pros || []).some(t => /in unserer Wertung|Bereich:/.test(t));
+  const tol = Math.max(30, p.price * 0.35);
+  const list = cfg.products.filter(x => x.id !== p.id && Math.abs(x.price - p.price) <= tol && real(x))
+    .sort((a, b) => ((a.type === p.type ? 0 : 1) - (b.type === p.type ? 0 : 1)) || (Math.abs(a.price - p.price) - Math.abs(b.price - p.price))).slice(0, 3);
+  if (!list.length) return "";
+  return `<div class="tk-sim"><span class="tk-cat">Ähnliche Produkte</span>${list.map(x => `<button type="button" class="tk-sim-item" onclick="openDetail('${x.id}')"><span>${_esc(x.name)}</span><em>ab ${formatPrice(x.price)} €</em></button>`).join("")}</div>`;
+}
+let _detailPrevFocus = null;
+function closeDetail() {
+  const m = document.getElementById("tkModal"); if (!m) return;
+  m.remove(); document.body.style.overflow = "";
+  if (_detailPrevFocus && _detailPrevFocus.focus) { try { _detailPrevFocus.focus(); } catch (e) {} }
+}
+function openDetail(id) {
+  const p = findProduct(id); if (!p) return;
+  closeDetail();
+  const ck = catOf(id), cat = CATEGORIES.find(c => c.key === ck);
+  const keys = Object.keys(p.scores || {}).filter(k => typeof p.scores[k] === "number");
+  const bars = keys.map(k => `<div class="tk-bar"><span>${_esc(SPEC_LABELS[k] || k)}</span><div class="tk-bar-track"><i style="--w:${Math.round(p.scores[k] * 10)}%"></i></div><b>${p.scores[k].toFixed(1)}</b></div>`).join("");
+  const fav = getFavs().includes(id);
+  const note = ["handys", "tablets", "notebooks"].includes(ck) ? "Basisausstattung, Preis je nach Speicher/Farbe auf Amazon.de abweichend" : "Richtpreis, Variante und Preis auf Amazon.de können abweichen";
+  const m = document.createElement("div");
+  m.id = "tkModal"; m.className = "tk-modal";
+  m.addEventListener("click", e => { if (e.target === m) closeDetail(); });
+  m.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-label="${_esc(p.name)}">
+    <button type="button" class="tk-close" aria-label="Schließen" onclick="closeDetail()">×</button>
+    <span class="tk-cat">${_esc(cat ? cat.name : "")}</span>
+    <h3>${_esc(p.name)}</h3>
+    <p class="tk-blurb">${_esc(p.blurb || "")}</p>
+    ${keys.length >= 3 ? `<div class="tk-radar-wrap">${radarSvg(p.scores, keys)}</div>` : ""}
+    <div class="tk-bars">${bars}</div>
+    ${prosConsHtml(p)}
+    <div class="tk-price-row"><div><span class="price">ab ${formatPrice(p.price)} €</span><span class="price-note">${note}</span></div>
+      <a class="cta-btn tk-cta" href="${_esc(productUrl(p))}" target="_blank" rel="sponsored noopener noreferrer">Bei Amazon ansehen →</a></div>
+    <div class="tk-actions">
+      <button type="button" class="tk-ghost${fav ? " on" : ""}" data-fav="${p.id}" onclick="toggleFav('${p.id}')">${fav ? "♥ Gemerkt" : "♡ Merken"}</button>
+      ${cat && cat.ready ? `<button type="button" class="tk-ghost" onclick="closeDetail(); selectCategory('${ck}'); window.scrollTo(0,0);">Passende ${_esc(cat.name)} finden ›</button>` : ""}
+    </div>
+    ${tkSimilar(p)}
+    <p class="tk-disc">Anzeige · Affiliate-Link. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Bewertung nach öffentlichen Testdaten und Herstellerangaben.</p>
+  </div>`;
+  _detailPrevFocus = document.activeElement;
+  document.body.appendChild(m); document.body.style.overflow = "hidden";
+  const cb = m.querySelector(".tk-close"); if (cb) cb.focus();
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
+
 
 initCompassTilt();
 initClickRipple();
